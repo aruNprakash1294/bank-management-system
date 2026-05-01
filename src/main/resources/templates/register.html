@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Create Account</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        select{
+        width:95%;
+        padding:10px;
+        margin:10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+    Banking Management System
+</div>
+
+<div class="form-box">
+
+    <h2>Create Bank Account</h2>
+
+    <p>Please enter your details to open an account.</p>
+
+    <form action="/register" method="post">
+
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter Full Name" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" placeholder="Enter Phone Number" required>
+
+        <label>Account Type</label>
+        <select name="accountType">
+
+            <option value="savings">Savings Account</option>
+            <option value="current">Current Account</option>
+
+        </select>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create Password" required>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <br>
+
+    <a href="/login">Already have an account? Login</a>
+
+</div>
+
+</body>
+</html>

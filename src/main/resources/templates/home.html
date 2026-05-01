@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+
+    <title>Banking Management System</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+    Banking Management System
+</div>
+
+<div class="container">
+
+    <h1>Welcome to Digital Banking</h1>
+
+    <p>
+        Secure • Fast • Reliable Banking System
+    </p>
+    <div th:if="${accountNumber}" id="accountPopup"
+         style="position:fixed;
+                top:20px;
+                right:20px;
+                background:#d4edda;
+                padding:20px;
+                border-radius:8px;
+                box-shadow:0 0 10px gray;">
+        <h3>Account Created Successfully</h3>
+        <p>Your Account Number:</p>
+        <strong th:text="${accountNumber}"></strong>
+        <br><br>
+        <button onclick="closePopup()">Close</button>
+        <button onclick="copyAccount()">Copy</button>
+    </div>
+    <a href="/login">
+        <button class="btn btn-login">Login</button>
+    </a>
+
+    <a href="/register">
+        <button class="btn btn-register">Register</button>
+    </a>
+
+</div>
+
+<script>
+    function copyAccount() {
+    const text = document.querySelector('#accountPopup strong').innerText;
+    navigator.clipboard.writeText(text);
+    alert('Account Number copied to clipboard!');
+    }
+
+    function closePopup() {
+        document.getElementById('accountPopup').style.display = 'none';
+    }
+    setTimeout(() => {
+        const popup = document.getElementById('accountPopup');
+        if(popup) {
+            popup.style.display = 'none';
+        }
+    }, 30000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+
+    <title>Login</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+    Banking Management System
+</div>
+
+<div class="form-box">
+
+    <h2>Login</h2>
+    <p style="color: red;" th:text="${error}"></p>
+    <div th:if="${accountNumber}" style="color:green;font-weight:bold;">
+       Account created Successfully.<br>
+        Your Account Number is:
+        <span th:text="${accountNumber}"></span>
+    </div>
+    <form action="/login" method="post">
+
+        <label>Account Number</label>
+        <input type="text" name="accountNumber" placeholder="Enter Account Number" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter Password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <br>
+
+    <a href="/register">Create New Account</a>
+
+</div>
+
+</body>
+</html>
